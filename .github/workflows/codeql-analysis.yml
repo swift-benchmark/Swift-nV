@@ -2,9 +2,9 @@ name: "CodeQL"
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "main" ]
   schedule:
     - cron: '0 0 * * 1'
   workflow_dispatch:
@@ -32,7 +32,18 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ github.event.inputs.languages || 'swift' }}
-          build-mode: autobuild
+          build-mode: manual
+
+      # autobuild runs this exact command but inherits SWIFT_VERSION = 3.0 from
+      # the project, which Xcode no longer supports (4.0, 4.2, 5.0, 6.0 only).
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project swift.nV.xcodeproj \
+            -target Swift.nV \
+            SWIFT_VERSION=5.0 \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
