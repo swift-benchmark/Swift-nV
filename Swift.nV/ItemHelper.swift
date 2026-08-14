@@ -128,7 +128,7 @@ func addItem(_ name: String,_ value: String,_ notes: String,_ email: String) -> 
     } else {
         item.notes = notes
     }
-    item.created = Date() as NSDate
+    item.created = Date()
     item.email = email
     
     item.checksum = generateChecksum(item)

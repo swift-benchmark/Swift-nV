@@ -187,7 +187,7 @@ class NVItemsTableViewController: UITableViewController {
         new_item.email = appUser.email
         new_item.checksum = secret["checksum"] as? String
         new_item.item_id = Int32(secret["id"] as! NSNumber)
-        new_item.created = Date() as NSDate
+        new_item.created = Date()
         
         do {
             try context.save()
